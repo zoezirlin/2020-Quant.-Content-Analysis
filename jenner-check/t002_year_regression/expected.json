@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-27T06:33:30.012350Z",
+  "_captured_run_id": "r_93952556d9ee4630ba8e0e0348499560",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.REGRESSION has 12 observations and 8 variables.",
+    "NOTE: PROCEDURE REG used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

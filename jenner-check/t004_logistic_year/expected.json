@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-27T06:33:30.014139Z",
+  "_captured_run_id": "r_18ab06e261c84d3c996249dbed544756",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.LOG_A has 12 observations and 2 variables.",
+    "NOTE: Convergence criterion (GCONV=1E-8) satisfied."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

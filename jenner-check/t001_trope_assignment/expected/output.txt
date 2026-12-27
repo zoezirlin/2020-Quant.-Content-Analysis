@@ -1,0 +1,150 @@
+                                                   The Jenner System               06:33 Sunday, December 27, 2026     1
+
+Obs    Q1    Q2    Q10_1                        Q11                        Q12          Q13          Q14    Q18    Q19_1
+
+ 1     A     2              Hitler is staring at the left of the viewer           Hitler is alone
+ 2     B     1      Yes
+ 3     A     3
+ 4     B     4                                                                                                      Yes
+
+Obs              Q21                      Q24             Q27              Q31                   Q32          Q34    Q38
+
+ 1
+ 2
+ 3     Man is holding a shovel    Boy is wearing denim
+ 4                                                               Woman is holding a baby    Hair is blonde
+
+Obs    Q39    Q41    Q42_1                         Q43                                   Q44              Q45_1    Q45_3
+
+ 1                                                                                                         Yes
+ 2                            The background of this poster includes a flag    German flag is depicted
+ 3
+ 4
+
+Obs    Q45_4    Q45_10    Q45_11    Q46_1    Q48    Q51_1    Q53_1    Q54_1    Q55_1    Q56_1    Q58_1    Q59_1    Q63_1
+
+ 1
+ 2
+ 3      Yes
+ 4                                   Yes
+
+Obs    Q64_1
+
+ 1
+ 2
+ 3
+ 4
+
+                                                   The Jenner System               06:33 Sunday, December 27, 2026     2
+
+    Obs    CODER    POSTER_ID    Q10_1                        Q11                        Q12          Q13
+
+     1       A          2                 Hitler is staring at the left of the viewer           Hitler is alone
+     2       B          1         Yes
+     3       A          3
+     4       B          4
+
+    Obs    Q14    Q18    Q19_1              Q21                      Q24             Q27              Q31
+
+     1
+     2
+     3                            Man is holding a shovel    Boy is wearing denim
+     4                    Yes                                                               Woman is holding a baby
+
+    Obs         Q32          Q34    Q38    Q39    Q41    Q42_1                         Q43
+
+     1
+     2                                                            The background of this poster includes a flag
+     3
+     4     Hair is blonde
+
+    Obs              Q44              Q45_1    Q45_3    Q45_4    Q45_10    Q45_11    Q46_1    Q48    Q51_1    Q53_1
+
+     1                                 Yes
+     2     German flag is depicted
+     3                                                   Yes
+     4                                                                                Yes
+
+    Obs    Q54_1    Q55_1    Q56_1    Q58_1    Q59_1    Q63_1    Q64_1    UNIFYING_VOICE    PROJECTION_DEVICES
+
+     1                                                                       Present
+     2                                                                       Present
+     3
+     4                                                                                           Present
+
+    Obs    INBORN_DIGNITY    GEOGRAPHIC_MATERIALIZATION    SYMBOLIC_REBIRTH    COMMERCIAL_USE    COMMON_ENEMY
+
+     1
+     2                                Present
+     3                                                         Present            Present
+     4        Present
+
+                                                   The Jenner System               06:33 Sunday, December 27, 2026     3
+
+                                                                           G
+                                                                           E
+                                                                           O
+                                                                           G
+                                                                           R
+                                                                           A
+                                                                           P
+                                                                           H
+                                          P                                I
+                                          R                                C
+                                          O                                _          S
+                                          J                                M          Y
+                                          E          I          U          A          M          C
+                                          C          N          N          T          B          O
+                                  C       T          B          I          E          O          M
+                                  O       I          O          F          R          L          M
+                                  M       O          R          Y          I          I          E
+                             P    M       N          N          I          A          C          R
+                             O    O       _          _          N          L          _          C
+                             S    N       D          D          G          I          R          I
+                             T    _       E          I          _          Z          E          A
+                        C    E    E       V          G          V          A          B          L
+                        O    R    N       I          N          O          T          I          _
+                   O    D    _    E       C          I          I          I          R          U
+                   b    E    I    M       E          T          C          O          T          S
+                   s    R    D    Y       S          Y          E          N          H          E
+
+                   1    A    2                               Present
+                   2    B    1                               Present    Present
+                   3    A    3                                                     Present    Present
+                   4    B    4         Present    Present
+
+                                       TROPE ASSIGNMENT FOR POSTERS 1 THROUGH 50                                       4
+                                                                                   06:33 Sunday, December 27, 2026
+
+                                                                           G
+                                                                           E
+                                                                           O
+                                                                           G
+                                                                           R
+                                                                           A
+                                                                           P
+                                                                           H
+                                          P                                I
+                                          R                                C
+                                          O                                _          S
+                                          J                                M          Y
+                                          E          I          U          A          M          C
+                                          C          N          N          T          B          O
+                                  C       T          B          I          E          O          M
+                                  O       I          O          F          R          L          M
+                                  M       O          R          Y          I          I          E
+                             P    M       N          N          I          A          C          R
+                             O    O       _          _          N          L          _          C
+                             S    N       D          D          G          I          R          I
+                             T    _       E          I          _          Z          E          A
+                        C    E    E       V          G          V          A          B          L
+                        O    R    N       I          N          O          T          I          _
+                   O    D    _    E       C          I          I          I          R          U
+                   b    E    I    M       E          T          C          O          T          S
+                   s    R    D    Y       S          Y          E          N          H          E
+
+                   1    B    1                               Present    Present
+                   2    A    2                               Present
+                   3    A    3                                                     Present    Present
+                   4    B    4         Present    Present
+

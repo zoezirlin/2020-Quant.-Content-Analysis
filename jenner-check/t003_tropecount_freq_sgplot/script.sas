@@ -1,0 +1,82 @@
+data tropecount;
+input Trope $;
+datalines;
+Unifying_Voice
+Unifying_Voice
+Unifying_Voice
+Inborn_Dignity
+None_Identified
+Unifying_Voice
+Unifying_Voice
+Unifying_Voice
+Common_Enemy
+Projection_Devices
+Geographic_Materialization
+Unifying_Voice
+Geographic_Materialization
+Unifying_Voice
+Unifying_Voice
+Projection_Devices
+Unifying_Voice
+Symbolic_Rebirth
+Inborn_Dignity
+Unifying_Voice
+Projection_Devices
+Projection_Devices
+Inborn_Dignity
+Projection_Devices
+Unifying_Voice
+Inborn_Dignity
+Projection_Devices
+Projection_Devices
+Projection_Devices
+Projection_Devices
+Projection_Devices
+Geographic_Materialization
+Projection_Devices
+Geographic_Materialization
+Projection_Devices
+Projection_Devices
+Projection_Devices
+Projection_Devices
+Geographic_Materialization
+Symbolic_Rebirth
+Inborn_Dignity
+Inborn_Dignity
+Projection_Devices
+Commercial_Use
+Inborn_Dignity
+Geographic_Materialization
+Geographic_Materialization
+Unifying_Voice
+Projection_Devices
+Projection_Devices
+Unifying_Voice
+Projection_Devices
+Projection_Devices
+Common_Enemy
+Unifying_Voice
+None_Identified
+Projection_Devices
+Geographic_Materialization
+Unifying_Voice
+Projection_Devices
+Projection_Devices
+Common_Enemy
+Projection_Devices
+Projection_Devices
+Unifying_Voice
+;
+run;
+
+proc print data=tropecount;
+run;
+
+proc freq data=tropecount;
+run;
+
+proc sgplot data=tropecount;
+vbar trope/
+	dataskin=gloss
+	fillattrs=(color=olive);
+run;

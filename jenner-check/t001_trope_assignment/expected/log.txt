@@ -1,0 +1,407 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Sample stand-in for the imported Qualtrics export (the PROC IMPORT of Feb22!.xlsx
+4             is replaced by a small inline table with the same Q-variable names). */
+5          data Thesis;
+6          	length Q1 Q2 $8 Q10_1 Q11 Q12 Q13 Q14 Q18 Q19_1 Q21 Q24 Q27 Q31 Q32 Q34 Q38 Q39 Q41
+7          	       Q42_1 Q43 Q44 Q45_1 Q45_3 Q45_4 Q45_10 Q45_11 Q46_1 Q48 Q51_1 Q53_1 Q54_1
+8          	       Q55_1 Q56_1 Q58_1 Q59_1 Q63_1 Q64_1 $80;
+9          	Q1='A'; Q2='2';
+10         	Q11='Hitler is staring at the left of the viewer'; Q45_1='Yes'; Q13='Hitler is alone'; output;
+11         	Q1='B'; Q2='1'; call missing(of Q11 Q45_1 Q13);
+12         	Q10_1='Yes'; Q43='The background of this poster includes a flag'; Q44='German flag is depicted'; output;
+13         	Q1='A'; Q2='3'; call missing(of Q10_1 Q43 Q44);
+14         	Q21='Man is holding a shovel'; Q24='Boy is wearing denim'; Q45_4='Yes'; output;
+15         	Q1='B'; Q2='4'; call missing(of Q21 Q24 Q45_4);
+16         	Q31='Woman is holding a baby'; Q32='Hair is blonde'; Q19_1='Yes'; Q46_1='Yes'; output;
+17         run;
+NOTE: Variable Q12 is uninitialized.
+NOTE: Variable Q14 is uninitialized.
+NOTE: Variable Q18 is uninitialized.
+NOTE: Variable Q27 is uninitialized.
+NOTE: Variable Q34 is uninitialized.
+NOTE: Variable Q38 is uninitialized.
+NOTE: Variable Q39 is uninitialized.
+NOTE: Variable Q41 is uninitialized.
+NOTE: Variable Q42_1 is uninitialized.
+NOTE: Variable Q45_3 is uninitialized.
+NOTE: Variable Q45_10 is uninitialized.
+NOTE: Variable Q45_11 is uninitialized.
+NOTE: Variable Q48 is uninitialized.
+NOTE: Variable Q51_1 is uninitialized.
+NOTE: Variable Q53_1 is uninitialized.
+NOTE: Variable Q54_1 is uninitialized.
+NOTE: Variable Q55_1 is uninitialized.
+NOTE: Variable Q56_1 is uninitialized.
+NOTE: Variable Q58_1 is uninitialized.
+NOTE: Variable Q59_1 is uninitialized.
+NOTE: Variable Q63_1 is uninitialized.
+NOTE: Variable Q64_1 is uninitialized.
+
+NOTE: The data set WORK.THESIS has 4 observations and 37 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18
+19         /*What it does: prints the first 15 observations of the thesis xlsx dataset*/
+20         PROC PRINT DATA=Thesis (obs=15); RUN;
+
+NOTE: There were 4 observations read from the data set WORK.THESIS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21
+22         /*What it does: constructs algorithm to gather every poster's data, looks at each question responses for a poster,
+23         assigns the binary presence or absence of the correlated trope to the survey answer*/
+24         DATA Thesis_Full_50_Tests;
+25         	SET Thesis;
+26         IF Q10_1 = 'Yes' THEN TROPE4='Present';
+27         IF Q11 = 'Hitler is staring at the right of the viewer' or 'Yes'  THEN TROPE4= 'Present';
+28         IF Q11 = 'Hitler is staring at the left of the viewer' or 'Yes'  THEN TROPE4= 'Present';
+29         IF Q11 = 'Hitler is staring directly at the viewer' or 'Yes'  THEN TROPE4= 'Present';
+30         IF Q12 = 'Hitlers whole body is depicted' or 'Yes' THEN TROPE4 = 'Present'; /*take apostrophe out of answer choice*/
+31         IF Q12 = 'Hitlers upper half of body is depicted' or 'Yes'  THEN TROPE4= 'Present'; /*take apostrophe out of answer choice*/
+32         IF Q12 = 'Hitlers head is suspended in midair' or 'Yes'  THEN TROPE4= 'Present'; /*take apostrophe out of answer choice*/
+33         IF Q48 = 'Hitler is sitting' or 'Yes'  THEN TROPE4= 'Present';
+34         IF Q48 = 'Hitler is standing' or 'Yes'  THEN TROPE4= 'Present'; /*This is incorrect in survey fix it*/
+35         IF Q13 = 'Hitler is alone' or 'Yes'  THEN TROPE4= 'Present';
+36         IF Q13 = 'Hitler is with group of 1-6 people' or 'Yes'  THEN TROPE4= 'Present'; /*Fix to include 1 other person as it is in this code*/
+37         IF Q13 = 'Hitler is with group of 7-15 people' or 'Yes'  THEN TROPE4= 'Present';
+38         IF Q13 = 'Hitler is with group of 16+ people' or 'Yes'  THEN TROPE4= 'Present';
+39         IF Q14 = 'Hitler is holding a sword' or 'Yes'  THEN TROPE4 = 'Present';
+40         IF Q14 = 'Hitler is holding a flag' or 'Yes'  THEN TROPE4 = 'Present';
+41         IF Q18 = 'Man is wearing a Jewish star depicted somewhere on his body
+42         (not in the form of a necklace)' or 'Yes'  THEN TROPE2= 'Present';
+43         IF Q18 = 'Man is wearing a Jewish star in the form of a necklace' or 'Yes'  THEN TROPE2= 'Present';
+44         IF Q56_1 = 'Yes' THEN TROPE2= 'Present';
+45         IF Q54_1 = 'Yes' THEN TROPE2 = 'Present';
+46         IF Q19_1 = 'Yes' THEN TROPE3 = 'Present'; /*INBORN DIGNITY*/
+47         IF Q55_1 = 'Yes' THEN TROPE2 = 'Present';
+48         IF Q53_1 = 'Yes' THEN TROPE2 = 'Present';
+49         IF Q21 = 'Man is holding a flag' or 'Yes'  THEN TROPE5 = 'Present'; /*GEOGRAPHIC MATERIALIZATION*/
+50         IF Q21 = 'Man is holding a shovel' or 'Yes'  THEN TROPE6 = 'Present'; /*SYMBOLIC REBIRTH*/
+51         IF Q21 = 'Man is holding a drum' or 'Yes'  THEN TROPE3 = 'Present'; /*INBORN DIGNITY*/
+52         IF Q24 = 'Boy is wearing Hitler-Youth Uniform' or 'Yes'  THEN TROPE3 = 'Present'; /*INBORN DIGNITY*/
+53         IF Q24 = 'Boy is wearing denim' or 'Yes'  THEN TROPE6 = 'Present'; /*SYMBOLIC REBIRTH*/
+54         IF Q58_1 = 'Yes' THEN TROPE3 = 'Present'; /*INBORN DIGNITY*/
+55         IF Q27 = 'Boy is holding a flag' or 'Yes'  THEN TROPE5 = 'Present'; /*GEOGRAPHIC MATERIALIZATION*/
+56         IF Q27 = 'Boy is holding a shovel' or 'Yes'  THEN TROPE6 = 'Present'; /*SYMBOLIC REBIRTH*/
+57         IF Q27 = 'Boy is holding a hammer' or 'Yes'  THEN TROPE6 = 'Present'; /*SYMBOLIC REBIRTH*/
+58         IF Q27 = 'Boy is holding a drum' or 'Yes'  THEN TROPE3 = 'Present'; /*INBORN DIGNITY*/
+59         IF Q31 = 'Woman is holding a baby' or 'Yes'  THEN TROPE3= 'Present'; /*INBORN DIGNITY*/
+60         IF Q31 = 'Woman is holding a flag' or 'Yes'  THEN TROPE5 = 'Present'; /*GEOGRAPHIC MATERIALIZATION*/
+61         IF Q31 = 'Woman is holding a hammer' or 'Yes'  THEN TROPE6 = 'Present'; /*SYMBOLIC REBIRTH*/
+62         IF Q31 = 'Woman is holding a childrens toy' or 'Yes'  THEN TROPE3 = 'Present'; /*INBORN DIGNITY*/ /*take apostrophe out of answer choice*/
+63         IF Q32 = 'Hair is blonde' or 'Yes'  THEN TROPE3 = 'Present'; /*INBORN DIGNITY*/
+64         IF Q51_1 = 'Yes' THEN TROPE3 = 'Present'; /*INBORN DIGNITY*/
+65         IF Q34 = 'Woman is wearing a dress' or 'Yes'  THEN TROPE3 = 'Present'; /*INBORN DIGNITY*/
+66         IF Q34 = 'Woman is wearing trousers and a shirt' or 'Yes'  THEN TROPE6 = 'Present'; /*SYMBOLIC REBIRTH*/
+67         IF Q38 = 'Girl is holding a plant' or 'Yes'  THEN TROPE6 = 'Present'; /*SYMBOLIC REBIRTH*/
+68         IF Q38 = 'Girl is holding a baby' or 'Yes'  THEN TROPE3 = 'Present'; /*INBORN DIGNITY*/
+69         IF Q38 = 'Girl is holding a flag' or 'Yes'  THEN TROPE5 = 'Present'; /*GEOGRAPHIC MATERIALIZATION*/
+70         IF Q38 = 'Girl is holding a farming tool' or 'Yes'  THEN TROPE6 = 'Present'; /*SYMBOLIC REBIRTH*/
+71         IF Q38 = 'Girl is holding a chilrens toy' or 'Yes'  THEN TROPE3 = 'Present'; /*INBORN DIGNITY*/ /*take apostrophe out of answer choice*/
+72         IF Q39 = 'Hair is blonde' or 'Yes'  THEN TROPE3 = 'Present'; /*INBORN DIGNITY*/
+73         IF Q41 = 'Girl is wearing trousers and a shirt (non Hitler-Youth Uniform)' or 'Yes'  THEN TROPE6 = 'Present'; /*SYMBOLIC REBIRTH*/
+74         IF Q41 = 'Girl is wearing Hitler-Youth Uniform' or 'Yes'  THEN TROPE3 = 'Present'; /*INBORN DIGNITY*/
+75         IF Q42_1 = 'Yes' THEN TROPE2 = 'Present';
+76         IF Q59_1 = 'Yes' THEN TROPE4 = 'Present';
+77         IF Q43 = 'The background of this poster includes a flag' or 'Yes'  THEN TROPE5 = 'Present';
+78         IF Q43 = 'The background of this poster includes a globe' or 'Yes'  THEN TROPE5 = 'Present';
+79         IF Q43 = 'The background of this poster includes a city/village/town' or 'Yes'  THEN TROPE5 = 'Present';
+80         IF Q43 = 'The background of this poster includes a storefront/shop/retail building' or 'Yes'  THEN TROPE7 = 'Present';
+81         IF Q44 = 'Soviet Union flag is depicted'  or 'Yes'  THEN TROPE1= 	'Present';
+82         IF Q44 = 'German flag is depicted' or 'Yes'  THEN TROPE4= 'Present';
+83         IF Q44 = 'American flag is depicted' or 'Yes'  THEN TROPE1= 'Present';
+84         IF Q44 = 'French flag is depicted' or 'Yes'  THEN TROPE1= 'Present';
+85         IF Q44 = 'British flag is depicted' or 'Yes'  THEN TROPE1= 'Present';
+86         IF Q45_1 = 'Yes'/*SWATSIKA IS INCLUDED*/ THEN TROPE4= 'Present';
+87         IF Q45_3 = 'Yes' /*JEWISH STAR IS INCLUDED*/ THEN TROPE2= 'Present';
+88         IF Q45_4 = 'Yes' /*MONEY SIGN*/ THEN TROPE7= 'Present';
+89         IF Q45_10 = 'Yes' /*HEIL HITLER HANDS SUSPENDED IN MID-AIR*/ THEN TROPE4= 'Present';
+90         IF Q45_11 = 'Yes'/*PRICE TAG*/ THEN TROPE7= 'Present';
+91         IF Q46_1 = 'Yes' THEN TROPE2 = 'Present';
+92         IF Q63_1 = 'Yes' THEN TROPE2= 'Present';
+93         IF Q64_1 = 'Yes' THEN TROPE6= 'Present'; /*Check if this is proper question name*/
+94
+95         /*What it does: Renaming each question title from qualtrics (IE- "Q1") to the proper  name "Coder" or "Common Enemy"*/
+96         RENAME Q1=CODER Q2=POSTER_ID TROPE1=COMMON_ENEMY TROPE2=PROJECTION_DEVICES
+97         TROPE3=INBORN_DIGNITY TROPE4=UNIFYING_VOICE TROPE5=GEOGRAPHIC_MATERIALIZATION
+98         TROPE6=SYMBOLIC_REBIRTH TROPE7=COMMERCIAL_USE;
+99         RUN;
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      27:60   28:59   29:56   30:46   31:54   32:51   33:33   34:34   35:31   36:50   37:51   38:50   39:41   40:40   42:37   43:70   49:37   50:39   51:37   52:51   53:36   55:37   56:39   57:39   58:37   59:39   60:39   61:41   62:48   63:30   65:40   66:53   67:39   68:38   69:38   70:46   71:46   72:30   73:79   74:52   77:61   78:62   79:74   80:88   81:46   82:39   83:41   84:39   85:40
+NOTE: Invalid numeric data, 'Yes' , at line 27 column 60.
+NOTE: Invalid numeric data, 'Yes' , at line 28 column 59.
+NOTE: Invalid numeric data, 'Yes' , at line 29 column 56.
+NOTE: Invalid numeric data, 'Yes' , at line 30 column 46.
+NOTE: Invalid numeric data, 'Yes' , at line 31 column 54.
+NOTE: Invalid numeric data, 'Yes' , at line 32 column 51.
+NOTE: Invalid numeric data, 'Yes' , at line 33 column 33.
+NOTE: Invalid numeric data, 'Yes' , at line 34 column 34.
+NOTE: Invalid numeric data, 'Yes' , at line 35 column 31.
+NOTE: Invalid numeric data, 'Yes' , at line 36 column 50.
+NOTE: Invalid numeric data, 'Yes' , at line 37 column 51.
+NOTE: Invalid numeric data, 'Yes' , at line 38 column 50.
+NOTE: Invalid numeric data, 'Yes' , at line 39 column 41.
+NOTE: Invalid numeric data, 'Yes' , at line 40 column 40.
+NOTE: Invalid numeric data, 'Yes' , at line 42 column 37.
+NOTE: Invalid numeric data, 'Yes' , at line 43 column 70.
+NOTE: Invalid numeric data, 'Yes' , at line 49 column 37.
+NOTE: Invalid numeric data, 'Yes' , at line 50 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 51 column 37.
+NOTE: Invalid numeric data, 'Yes' , at line 52 column 51.
+NOTE: Invalid numeric data, 'Yes' , at line 53 column 36.
+NOTE: Invalid numeric data, 'Yes' , at line 55 column 37.
+NOTE: Invalid numeric data, 'Yes' , at line 56 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 57 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 58 column 37.
+NOTE: Invalid numeric data, 'Yes' , at line 59 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 60 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 61 column 41.
+NOTE: Invalid numeric data, 'Yes' , at line 62 column 48.
+NOTE: Invalid numeric data, 'Yes' , at line 63 column 30.
+NOTE: Invalid numeric data, 'Yes' , at line 65 column 40.
+NOTE: Invalid numeric data, 'Yes' , at line 66 column 53.
+NOTE: Invalid numeric data, 'Yes' , at line 67 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 68 column 38.
+NOTE: Invalid numeric data, 'Yes' , at line 69 column 38.
+NOTE: Invalid numeric data, 'Yes' , at line 70 column 46.
+NOTE: Invalid numeric data, 'Yes' , at line 71 column 46.
+NOTE: Invalid numeric data, 'Yes' , at line 72 column 30.
+NOTE: Invalid numeric data, 'Yes' , at line 73 column 79.
+NOTE: Invalid numeric data, 'Yes' , at line 74 column 52.
+NOTE: Invalid numeric data, 'Yes' , at line 77 column 61.
+NOTE: Invalid numeric data, 'Yes' , at line 78 column 62.
+NOTE: Invalid numeric data, 'Yes' , at line 79 column 74.
+NOTE: Invalid numeric data, 'Yes' , at line 80 column 88.
+NOTE: Invalid numeric data, 'Yes' , at line 81 column 46.
+NOTE: Invalid numeric data, 'Yes' , at line 82 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 83 column 41.
+NOTE: Invalid numeric data, 'Yes' , at line 84 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 85 column 40.
+Q1=A Q2=2 Q10_1=  Q11=Hitler is staring at the left of the viewer Q12=  Q13=Hitler is alone Q14=  Q18=  Q19_1=  Q21= 
+Q24=  Q27=  Q31=  Q32=  Q34=  Q38=  Q39=  Q41=  Q42_1=  Q43=  Q44=  Q45_1=Yes Q45_3=  Q45_4=  Q45_10=  Q45_11=  Q46_1= 
+Q48=  Q51_1=  Q53_1=  Q54_1=  Q55_1=  Q56_1=  Q58_1=  Q59_1=  Q63_1=  Q64_1=  TROPE4=Present TROPE2=  TROPE3=  TROPE5= 
+TROPE6=  TROPE7=  TROPE1=  _ERROR_=1 _N_=1
+NOTE: Invalid numeric data, 'Yes' , at line 27 column 60.
+NOTE: Invalid numeric data, 'Yes' , at line 28 column 59.
+NOTE: Invalid numeric data, 'Yes' , at line 29 column 56.
+NOTE: Invalid numeric data, 'Yes' , at line 30 column 46.
+NOTE: Invalid numeric data, 'Yes' , at line 31 column 54.
+NOTE: Invalid numeric data, 'Yes' , at line 32 column 51.
+NOTE: Invalid numeric data, 'Yes' , at line 33 column 33.
+NOTE: Invalid numeric data, 'Yes' , at line 34 column 34.
+NOTE: Invalid numeric data, 'Yes' , at line 35 column 31.
+NOTE: Invalid numeric data, 'Yes' , at line 36 column 50.
+NOTE: Invalid numeric data, 'Yes' , at line 37 column 51.
+NOTE: Invalid numeric data, 'Yes' , at line 38 column 50.
+NOTE: Invalid numeric data, 'Yes' , at line 39 column 41.
+NOTE: Invalid numeric data, 'Yes' , at line 40 column 40.
+NOTE: Invalid numeric data, 'Yes' , at line 42 column 37.
+NOTE: Invalid numeric data, 'Yes' , at line 43 column 70.
+NOTE: Invalid numeric data, 'Yes' , at line 49 column 37.
+NOTE: Invalid numeric data, 'Yes' , at line 50 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 51 column 37.
+NOTE: Invalid numeric data, 'Yes' , at line 52 column 51.
+NOTE: Invalid numeric data, 'Yes' , at line 53 column 36.
+NOTE: Invalid numeric data, 'Yes' , at line 55 column 37.
+NOTE: Invalid numeric data, 'Yes' , at line 56 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 57 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 58 column 37.
+NOTE: Invalid numeric data, 'Yes' , at line 59 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 60 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 61 column 41.
+NOTE: Invalid numeric data, 'Yes' , at line 62 column 48.
+NOTE: Invalid numeric data, 'Yes' , at line 63 column 30.
+NOTE: Invalid numeric data, 'Yes' , at line 65 column 40.
+NOTE: Invalid numeric data, 'Yes' , at line 66 column 53.
+NOTE: Invalid numeric data, 'Yes' , at line 67 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 68 column 38.
+NOTE: Invalid numeric data, 'Yes' , at line 69 column 38.
+NOTE: Invalid numeric data, 'Yes' , at line 70 column 46.
+NOTE: Invalid numeric data, 'Yes' , at line 71 column 46.
+NOTE: Invalid numeric data, 'Yes' , at line 72 column 30.
+NOTE: Invalid numeric data, 'Yes' , at line 73 column 79.
+NOTE: Invalid numeric data, 'Yes' , at line 74 column 52.
+NOTE: Invalid numeric data, 'Yes' , at line 77 column 61.
+NOTE: Invalid numeric data, 'Yes' , at line 78 column 62.
+NOTE: Invalid numeric data, 'Yes' , at line 79 column 74.
+NOTE: Invalid numeric data, 'Yes' , at line 80 column 88.
+NOTE: Invalid numeric data, 'Yes' , at line 81 column 46.
+NOTE: Invalid numeric data, 'Yes' , at line 82 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 83 column 41.
+NOTE: Invalid numeric data, 'Yes' , at line 84 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 85 column 40.
+Q1=B Q2=1 Q10_1=Yes Q11=  Q12=  Q13=  Q14=  Q18=  Q19_1=  Q21=  Q24=  Q27=  Q31=  Q32=  Q34=  Q38=  Q39=  Q41=  Q42_1= 
+Q43=The background of this poster includes a flag Q44=German flag is depicted Q45_1=  Q45_3=  Q45_4=  Q45_10=  Q45_11= 
+Q46_1=  Q48=  Q51_1=  Q53_1=  Q54_1=  Q55_1=  Q56_1=  Q58_1=  Q59_1=  Q63_1=  Q64_1=  TROPE4=Present TROPE2=  TROPE3= 
+TROPE5=Present TROPE6=  TROPE7=  TROPE1=  _ERROR_=1 _N_=2
+NOTE: Invalid numeric data, 'Yes' , at line 27 column 60.
+NOTE: Invalid numeric data, 'Yes' , at line 28 column 59.
+NOTE: Invalid numeric data, 'Yes' , at line 29 column 56.
+NOTE: Invalid numeric data, 'Yes' , at line 30 column 46.
+NOTE: Invalid numeric data, 'Yes' , at line 31 column 54.
+NOTE: Invalid numeric data, 'Yes' , at line 32 column 51.
+NOTE: Invalid numeric data, 'Yes' , at line 33 column 33.
+NOTE: Invalid numeric data, 'Yes' , at line 34 column 34.
+NOTE: Invalid numeric data, 'Yes' , at line 35 column 31.
+NOTE: Invalid numeric data, 'Yes' , at line 36 column 50.
+NOTE: Invalid numeric data, 'Yes' , at line 37 column 51.
+NOTE: Invalid numeric data, 'Yes' , at line 38 column 50.
+NOTE: Invalid numeric data, 'Yes' , at line 39 column 41.
+NOTE: Invalid numeric data, 'Yes' , at line 40 column 40.
+NOTE: Invalid numeric data, 'Yes' , at line 42 column 37.
+NOTE: Invalid numeric data, 'Yes' , at line 43 column 70.
+NOTE: Invalid numeric data, 'Yes' , at line 49 column 37.
+NOTE: Invalid numeric data, 'Yes' , at line 50 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 51 column 37.
+NOTE: Invalid numeric data, 'Yes' , at line 52 column 51.
+NOTE: Invalid numeric data, 'Yes' , at line 53 column 36.
+NOTE: Invalid numeric data, 'Yes' , at line 55 column 37.
+NOTE: Invalid numeric data, 'Yes' , at line 56 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 57 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 58 column 37.
+NOTE: Invalid numeric data, 'Yes' , at line 59 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 60 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 61 column 41.
+NOTE: Invalid numeric data, 'Yes' , at line 62 column 48.
+NOTE: Invalid numeric data, 'Yes' , at line 63 column 30.
+NOTE: Invalid numeric data, 'Yes' , at line 65 column 40.
+NOTE: Invalid numeric data, 'Yes' , at line 66 column 53.
+NOTE: Invalid numeric data, 'Yes' , at line 67 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 68 column 38.
+NOTE: Invalid numeric data, 'Yes' , at line 69 column 38.
+NOTE: Invalid numeric data, 'Yes' , at line 70 column 46.
+NOTE: Invalid numeric data, 'Yes' , at line 71 column 46.
+NOTE: Invalid numeric data, 'Yes' , at line 72 column 30.
+NOTE: Invalid numeric data, 'Yes' , at line 73 column 79.
+NOTE: Invalid numeric data, 'Yes' , at line 74 column 52.
+NOTE: Invalid numeric data, 'Yes' , at line 77 column 61.
+NOTE: Invalid numeric data, 'Yes' , at line 78 column 62.
+NOTE: Invalid numeric data, 'Yes' , at line 79 column 74.
+NOTE: Invalid numeric data, 'Yes' , at line 80 column 88.
+NOTE: Invalid numeric data, 'Yes' , at line 81 column 46.
+NOTE: Invalid numeric data, 'Yes' , at line 82 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 83 column 41.
+NOTE: Invalid numeric data, 'Yes' , at line 84 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 85 column 40.
+Q1=A Q2=3 Q10_1=  Q11=  Q12=  Q13=  Q14=  Q18=  Q19_1=  Q21=Man is holding a shovel Q24=Boy is wearing denim Q27=  Q31= 
+Q32=  Q34=  Q38=  Q39=  Q41=  Q42_1=  Q43=  Q44=  Q45_1=  Q45_3=  Q45_4=Yes Q45_10=  Q45_11=  Q46_1=  Q48=  Q51_1= 
+Q53_1=  Q54_1=  Q55_1=  Q56_1=  Q58_1=  Q59_1=  Q63_1=  Q64_1=  TROPE4=  TROPE2=  TROPE3=  TROPE5=  TROPE6=Present
+TROPE7=Present TROPE1=  _ERROR_=1 _N_=3
+NOTE: Invalid numeric data, 'Yes' , at line 27 column 60.
+NOTE: Invalid numeric data, 'Yes' , at line 28 column 59.
+NOTE: Invalid numeric data, 'Yes' , at line 29 column 56.
+NOTE: Invalid numeric data, 'Yes' , at line 30 column 46.
+NOTE: Invalid numeric data, 'Yes' , at line 31 column 54.
+NOTE: Invalid numeric data, 'Yes' , at line 32 column 51.
+NOTE: Invalid numeric data, 'Yes' , at line 33 column 33.
+NOTE: Invalid numeric data, 'Yes' , at line 34 column 34.
+NOTE: Invalid numeric data, 'Yes' , at line 35 column 31.
+NOTE: Invalid numeric data, 'Yes' , at line 36 column 50.
+NOTE: Invalid numeric data, 'Yes' , at line 37 column 51.
+NOTE: Invalid numeric data, 'Yes' , at line 38 column 50.
+NOTE: Invalid numeric data, 'Yes' , at line 39 column 41.
+NOTE: Invalid numeric data, 'Yes' , at line 40 column 40.
+NOTE: Invalid numeric data, 'Yes' , at line 42 column 37.
+NOTE: Invalid numeric data, 'Yes' , at line 43 column 70.
+NOTE: Invalid numeric data, 'Yes' , at line 49 column 37.
+NOTE: Invalid numeric data, 'Yes' , at line 50 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 51 column 37.
+NOTE: Invalid numeric data, 'Yes' , at line 52 column 51.
+NOTE: Invalid numeric data, 'Yes' , at line 53 column 36.
+NOTE: Invalid numeric data, 'Yes' , at line 55 column 37.
+NOTE: Invalid numeric data, 'Yes' , at line 56 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 57 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 58 column 37.
+NOTE: Invalid numeric data, 'Yes' , at line 59 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 60 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 61 column 41.
+NOTE: Invalid numeric data, 'Yes' , at line 62 column 48.
+NOTE: Invalid numeric data, 'Yes' , at line 63 column 30.
+NOTE: Invalid numeric data, 'Yes' , at line 65 column 40.
+NOTE: Invalid numeric data, 'Yes' , at line 66 column 53.
+NOTE: Invalid numeric data, 'Yes' , at line 67 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 68 column 38.
+NOTE: Invalid numeric data, 'Yes' , at line 69 column 38.
+NOTE: Invalid numeric data, 'Yes' , at line 70 column 46.
+NOTE: Invalid numeric data, 'Yes' , at line 71 column 46.
+NOTE: Invalid numeric data, 'Yes' , at line 72 column 30.
+NOTE: Invalid numeric data, 'Yes' , at line 73 column 79.
+NOTE: Invalid numeric data, 'Yes' , at line 74 column 52.
+NOTE: Invalid numeric data, 'Yes' , at line 77 column 61.
+NOTE: Invalid numeric data, 'Yes' , at line 78 column 62.
+NOTE: Invalid numeric data, 'Yes' , at line 79 column 74.
+NOTE: Invalid numeric data, 'Yes' , at line 80 column 88.
+NOTE: Invalid numeric data, 'Yes' , at line 81 column 46.
+NOTE: Invalid numeric data, 'Yes' , at line 82 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 83 column 41.
+NOTE: Invalid numeric data, 'Yes' , at line 84 column 39.
+NOTE: Invalid numeric data, 'Yes' , at line 85 column 40.
+Q1=B Q2=4 Q10_1=  Q11=  Q12=  Q13=  Q14=  Q18=  Q19_1=Yes Q21=  Q24=  Q27=  Q31=Woman is holding a baby
+Q32=Hair is blonde Q34=  Q38=  Q39=  Q41=  Q42_1=  Q43=  Q44=  Q45_1=  Q45_3=  Q45_4=  Q45_10=  Q45_11=  Q46_1=Yes Q48= 
+Q51_1=  Q53_1=  Q54_1=  Q55_1=  Q56_1=  Q58_1=  Q59_1=  Q63_1=  Q64_1=  TROPE4=  TROPE2=Present TROPE3=Present TROPE5= 
+TROPE6=  TROPE7=  TROPE1=  _ERROR_=1 _N_=4
+
+NOTE: There were 4 observations read from the data set WORK.THESIS.
+NOTE: The data set WORK.THESIS_FULL_50_TESTS has 4 observations and 44 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+100
+101        /*What it does: prints the algorithm for all 50 posters*/
+102        PROC PRINT DATA=Thesis_Full_50_Tests;
+103        RUN;
+
+NOTE: There were 4 observations read from the data set WORK.THESIS_FULL_50_TESTS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+104
+105
+106        ODS TEXT= 'TROPE ASSIGNMENT FOR POSTERS 1 THROUGH 50';
+107        Proc Print data=Thesis_Full_50_Tests;
+108        	var CODER POSTER_ID COMMON_ENEMY PROJECTION_DEVICES INBORN_DIGNITY UNIFYING_VOICE
+109        	GEOGRAPHIC_MATERIALIZATION SYMBOLIC_REBIRTH COMMERCIAL_USE;
+110        run;
+
+NOTE: There were 4 observations read from the data set WORK.THESIS_FULL_50_TESTS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+111
+112        Proc sort data=thesis_full_50_tests out=thesis_full_50_tests_sorted;
+113        by POSTER_ID;
+114        run;
+NOTE: There were 4 observations read from the data set WORK.THESIS_FULL_50_TESTS.
+NOTE: The data set WORK.THESIS_FULL_50_TESTS_SORTED has 4 observations and 44 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+115
+116        TITLE 'TROPE ASSIGNMENT FOR POSTERS 1 THROUGH 50';
+117        Proc print data=thesis_full_50_tests_sorted;
+118        var CODER POSTER_ID COMMON_ENEMY PROJECTION_DEVICES INBORN_DIGNITY UNIFYING_VOICE
+119        	GEOGRAPHIC_MATERIALIZATION SYMBOLIC_REBIRTH COMMERCIAL_USE;
+120        run;
+
+NOTE: There were 4 observations read from the data set WORK.THESIS_FULL_50_TESTS_SORTED.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

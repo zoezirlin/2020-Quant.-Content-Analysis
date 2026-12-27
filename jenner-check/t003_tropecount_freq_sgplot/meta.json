@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_tropecount_freq_sgplot",
+  "source_file": "Full.sas",
+  "source_blob_sha": "894035995da48af49b6215cafa83a174a6cf09cd",
+  "source_commit": "bb84fc9f92189bdccffc3f9e81a230a9be9c39e9",
+  "notes": "Trope count DATA step with datalines, PROC PRINT, PROC FREQ and PROC SGPLOT VBAR (lines 174-255), run unmodified."
+}

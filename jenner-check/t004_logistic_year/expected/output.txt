@@ -1,0 +1,94 @@
+                                                   The Jenner System               06:33 Sunday, December 27, 2026     1
+
+                                                    Obs    A    Year
+
+                                                      1    0    1933
+                                                      2    1    1933
+                                                      3    0    1934
+                                                      4    0    1934
+                                                      5    1    1935
+                                                      6    0    1935
+                                                      7    1    1936
+                                                      8    1    1936
+                                                      9    0    1937
+                                                     10    1    1937
+                                                     11    1    1938
+                                                     12    1    1938
+
+                                                   The Jenner System               06:33 Sunday, December 27, 2026     2
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information             
+
+                                      Data Set                   WORK.LOG_A      
+                                      Response Variable          A               
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+
+                                           Number of Observations Read     12
+                                           Number of Observations Used     12
+
+
+                                                   Response Profile     
+
+                                               Ordered             Total
+                                                 Value      A  Frequency
+
+                                                     1      0          5
+                                                     2      1          7
+
+                                              Probability modeled is A=0.
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC           18.301      17.756
+                                            SC            18.786      18.726
+                                            -2 Log L      16.301      13.756
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio      2.5444      1      0.1107
+                                    Score                 2.3804      1      0.1229
+                                    Wald                  2.0625      1      0.1510
+
+
+                                        Analysis of Maximum Likelihood Estimates          
+
+                                                          Standard        Wald            
+                              Parameter     DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                              ---------  -----  --------  --------  ----------  ----------
+                              Intercept      1    1175.9     819.0      2.0616      0.1511
+                              Year           1   -0.6078    0.4232      2.0625      0.1510
+
+
+                                                 Odds Ratio Estimates        
+
+                                                     Point      95% Wald
+                                          Effect  Estimate  Confidence Limits
+                                          ------  --------  --------  -------
+                                          Year       0.545     0.238    1.248
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   71.4  Somers' D  0.514
+                             Percent Discordant   20.0  Gamma      0.562
+                             Percent Tied          8.6  Tau-a      0.273
+                             Pairs                  35  c          0.757
+

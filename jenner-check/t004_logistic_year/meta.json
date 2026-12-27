@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_logistic_year",
+  "source_file": "Full.sas",
+  "source_blob_sha": "894035995da48af49b6215cafa83a174a6cf09cd",
+  "source_commit": "bb84fc9f92189bdccffc3f9e81a230a9be9c39e9",
+  "notes": "PROC PRINT and PROC LOGISTIC model A = Year (lines 276-280, LOG A block); xlsx import replaced by a 12-row inline sample."
+}

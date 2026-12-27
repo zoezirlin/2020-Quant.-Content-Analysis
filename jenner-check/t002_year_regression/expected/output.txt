@@ -1,0 +1,53 @@
+                                                   The Jenner System               06:33 Sunday, December 27, 2026     1
+
+                                     Obs    year    a    b    c    d    e    f    g
+
+                                       1      1     0    1    0    1    0    0    0
+                                       2      1     1    1    0    0    0    0    0
+                                       3      2     0    1    1    1    0    0    0
+                                       4      2     0    0    0    1    1    0    0
+                                       5      3     0    1    0    1    0    1    0
+                                       6      3     1    1    0    0    0    0    1
+                                       7      4     0    1    1    1    0    0    0
+                                       8      4     0    0    1    0    1    1    0
+                                       9      5     1    1    0    1    0    0    0
+                                      10      5     0    1    1    0    1    0    1
+                                      11      6     0    0    1    1    1    1    0
+                                      12      6     1    1    0    0    0    1    0
+
+                                                   The Jenner System               06:33 Sunday, December 27, 2026     2
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                Dependent Variable: year                                                
+
+                                         Number of Observations Read        12
+                                         Number of Observations Used        12
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   7  29.70677   4.24382      3.21    0.1385
+                           Error                   4   5.29323   1.32331                    
+                           Corrected Total        11  35.00000                              
+
+                               Root MSE             1.15035    R-Square            0.8488
+                               Dependent Mean       3.50000    Adj R-Sq            0.5841
+                               Coeff Var           32.86718
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1   -5.09774   2.64850     -1.92    0.1266
+                              a                 1    4.08271   1.27740      3.20    0.0330
+                              b                 1    3.16541   1.96987      1.61    0.1833
+                              c                 1    2.05263   0.91421      2.25    0.0881
+                              d                 1    2.69173   1.11075      2.42    0.0725
+                              e                 1    4.03008   1.99994      2.02    0.1141
+                              f                 1    2.85714   0.86958      3.29    0.0303
+                              g                 1    0.84962   1.43859      0.59    0.5865
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_trope_assignment",
+  "source_file": "Full.sas",
+  "source_blob_sha": "894035995da48af49b6215cafa83a174a6cf09cd",
+  "source_commit": "bb84fc9f92189bdccffc3f9e81a230a9be9c39e9",
+  "notes": "Trope-assignment DATA step (IF/THEN chain, RENAME) plus PROC PRINT and PROC SORT from lines 18-119; the xlsx import is replaced by a 4-row inline sample with the same Q-variable names."
+}

@@ -1,0 +1,85 @@
+                                                   The Jenner System               06:33 Sunday, December 27, 2026     1
+
+                                                    Obs     Trope
+
+                                                      1    Unifying
+                                                      2    Unifying
+                                                      3    Unifying
+                                                      4    Inborn_D
+                                                      5    None_Ide
+                                                      6    Unifying
+                                                      7    Unifying
+                                                      8    Unifying
+                                                      9    Common_E
+                                                     10    Projecti
+                                                     11    Geograph
+                                                     12    Unifying
+                                                     13    Geograph
+                                                     14    Unifying
+                                                     15    Unifying
+                                                     16    Projecti
+                                                     17    Unifying
+                                                     18    Symbolic
+                                                     19    Inborn_D
+                                                     20    Unifying
+                                                     21    Projecti
+                                                     22    Projecti
+                                                     23    Inborn_D
+                                                     24    Projecti
+                                                     25    Unifying
+                                                     26    Inborn_D
+                                                     27    Projecti
+                                                     28    Projecti
+                                                     29    Projecti
+                                                     30    Projecti
+                                                     31    Projecti
+                                                     32    Geograph
+                                                     33    Projecti
+                                                     34    Geograph
+                                                     35    Projecti
+                                                     36    Projecti
+                                                     37    Projecti
+                                                     38    Projecti
+                                                     39    Geograph
+                                                     40    Symbolic
+                                                     41    Inborn_D
+                                                     42    Inborn_D
+                                                     43    Projecti
+                                                     44    Commerci
+                                                     45    Inborn_D
+                                                     46    Geograph
+                                                     47    Geograph
+                                                     48    Unifying
+                                                     49    Projecti
+                                                     50    Projecti
+                                                     51    Unifying
+                                                     52    Projecti
+                                                     53    Projecti
+                                                     54    Common_E
+                                                     55    Unifying
+                                                     56    None_Ide
+                                                     57    Projecti
+                                                     58    Geograph
+                                                     59    Unifying
+                                                     60    Projecti
+                                                     61    Projecti
+                                                     62    Common_E
+                                                     63    Projecti
+                                                     64    Projecti
+                                                     65    Unifying
+
+                                                   The Jenner System               06:33 Sunday, December 27, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                             Trope       Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                             Commerci           1        1.54             1         1.54
+                             Common_E           3        4.62             4         6.15
+                             Geograph           8       12.31            12        18.46
+                             Inborn_D           7       10.77            19        29.23
+                             None_Ide           2        3.08            21        32.31
+                             Projecti          25       38.46            46        70.77
+                             Symbolic           2        3.08            48        73.85
+                             Unifying          17       26.15            65       100.00
